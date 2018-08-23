@@ -1,21 +1,31 @@
+## Static typing
+
+C has static typing, which means variables (names) have "type"s defined in the source code. Type of a variable determines what kind of value the variable can hold, and cannot change while the program is running.
+
+This is in contrast to `dynamic typing`, where types of variable can change. Generally you don't need to specify types of variables either. For example, in JavaScript:
+```js
+let variable = 1; // variable is a number, but I didn't say "number"
+variable = 'string'; // variable is changed to a string, which is perfectly fine
+variable = []; // it is now a reference to an array, which is also fine
+```
+
 ## The integers
 
 In the original C, two integer types are available: `char` and `int`.
 
 `char`, or character, refers to the minimal unit of addressable memory (as in a character in a alphabet). C was designed before 8-bit bytes became the standard, and `char` is not guaranteed to be 8 bits. `char` can be signed or unsigned (they may be able to hold negative values, or not.
 
-`int` should contain at least 16 bits, but on 64-bit systems `int`s are often 32-bit. `int` is signed.
+`int` can contain at least 16 bits. On 64-bit systems, `int`s are often 32-bit. `int` is signed.
 
 Later, specifiers like `long`, `short`, `signed`, and `unsigned` are added. Therefore, you can have:
 
 ```c
 char a; // 8 bits, signed or unsigned
-signed char e; // guaranteed to be signed, at least [−127, +127]
-signed int b; // at least [−32,767, +32,767]
-long int c; // at least [−2,147,483,647, +2,147,483,647]
-long d; // same as long int
-unsigned long long d; // at least [0, +18,446,744,073,709,551,615]
-
+signed char b; // guaranteed to be signed, at least [−127, +127]
+signed int c; // at least [−32,767, +32,767]
+long int d; // at least [−2,147,483,647, +2,147,483,647]
+long e; // same as long int
+unsigned long long e; // at least [0, +18,446,744,073,709,551,615]
 ```
 
 In modern C, these integer types are generally to be avoided, due to their platform-dependent capabilities.
@@ -28,11 +38,11 @@ uint64_t a;
 int16_t b;
 ```
 
-There is no native support for integers of arbitrary precision.
+There is no native support for integers of arbitrary precision (JavaScript `BigInt` or Python3 integers).
 
 ### `int` as the default type
 
-As a relic (or heritage) from the K&R age, variables with names but without a declared type is assumed to be `int`. Some modern compilers, due to compatibility concerns, still allows for this.
+As a relic (or heritage) from the K&R age, variables with declared with a type is assumed to be `int`. Some modern compilers, due to compatibility concerns, still allows this.
 
 ### Boolean type
 
