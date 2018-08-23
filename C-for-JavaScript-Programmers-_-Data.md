@@ -24,8 +24,8 @@ Instead, you can use type names like `uint64_t`(unsigned integer of 64 bits) and
 
 ```c
 #include <stdint.h>
-uint64 a;
-int16 b;
+uint64_t a;
+int16_t b;
 ```
 
 There is no native support for integers of arbitrary precision.
@@ -38,13 +38,13 @@ As a relic (or heritage) from the K&R age, variables with names but without a de
 
 C doesn't have a native Boolean type. You can include `stdbool.h` for a few `macro`s (aliases): type `bool` for `uint8_t`, `true` for `1` and `false` for `0`.
 
-### The float types
+## The float types
 
 You have `float` and `double` for floating-point numbers, generally encoded in IEEE-754 format (depending on compiler). `single` is 32-bit and `double` is 64-bit. If encoded in IEEE-754, they'll have all the gotchas of the IEEE-754 floats, such `0.1 + 0.2 != 0.3`.
 
 There is also a `long double`, which is usually 80-bit float, but could also be 128-bit.
 
-### Types of constants
+## Types of literals
 
 `1` is actually `int`. Therefore, `true` is an `int`, not `bool`
 
@@ -54,7 +54,12 @@ There is also a `long double`, which is usually 80-bit float, but could also be 
 
 ### Single quoted literals
 
-They are actually integers.
+They are actually integers. `'0'` is `48`, for example (assuming ASCII).
+
+It's syntactically possible to put multiple characters in a pair of single quotes:
+`'hello'`. The meaning of so called "multi-character literal" is implementation-defined.
+
+Not to be confused with double quoted literals, which are strings and well-defined: `"hello"`.
 
 ## Array
 
