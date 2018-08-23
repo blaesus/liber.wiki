@@ -17,7 +17,7 @@ A minor update with style changes.
 
 The main difference is that C90 is made by ISO.
 
-### C95~C99 - ES3~ES5
+### C95&C99 - ES3&ES5
 
 Finally something shiny looking.
 
