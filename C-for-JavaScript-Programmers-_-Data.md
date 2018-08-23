@@ -1,9 +1,60 @@
-# Data
+## The integers
 
-C data types: integer types, float types, array, pointer.
-boolean is just integer.
-String is stored in arrays.
-You have to initialize local variables.
+In the original C, two integer types are available: `char` and `int`.
+
+`char`, or character, refers to the minimal unit of addressable memory (as in a character in a alphabet). C was designed before 8-bit bytes became the standard, and `char` is not guaranteed to be 8 bits. `char` can be signed or unsigned (they may be able to hold negative values, or not.
+
+`int` should contain at least 16 bits, but on 64-bit systems `int`s are often 32-bit. `int` is signed.
+
+Later, specifiers like `long`, `short`, `signed`, and `unsigned` are added. Therefore, you can have:
+
+```c
+char a; // 8 bits, signed or unsigned
+signed char e; // guaranteed to be signed, at least [−127, +127]
+signed int b; // at least [−32,767, +32,767]
+long int c; // at least [−2,147,483,647, +2,147,483,647]
+long d; // same as long int
+unsigned long long d; // at least [0, +18,446,744,073,709,551,615]
+
+```
+
+In modern C, these integer types are generally to be avoided, due to their platform-dependent capabilities.
+
+Instead, you can use type names like `uint64_t`(unsigned integer of 64 bits) and `int8_t` (signed integer of 8bits, which is what we usually mean by "byte"). These types are not keywords and must be imported from `stdint.h`:
+
+```c
+#include <stdint.h>
+uint64 a;
+int16 b;
+```
+
+There is no native support for integers of arbitrary precision.
+
+### `int` as the default type
+
+As a relic (or heritage) from the K&R age, variables with names but without a declared type is assumed to be `int`. Some modern compilers, due to compatibility concerns, still allows for this.
+
+### Boolean type
+
+C doesn't have a native Boolean type. You can include `stdbool.h` for a few `macro`s (aliases): type `bool` for `uint8_t`, `true` for `1` and `false` for `0`.
+
+### The float types
+
+You have `float` and `double` for floating-point numbers, generally encoded in IEEE-754 format (depending on compiler). `single` is 32-bit and `double` is 64-bit. If encoded in IEEE-754, they'll have all the gotchas of the IEEE-754 floats, such `0.1 + 0.2 != 0.3`.
+
+There is also a `long double`, which is usually 80-bit float, but could also be 128-bit.
+
+### Types of constants
+
+`1` is actually `int`. Therefore, `true` is an `int`, not `bool`
+
+`1L` is `long`, `1UL` is `unsigned long`.
+
+`0.1` is `double` (the default). `0.1f` is `float`, `0.1L` is `long double`
+
+### Single quoted literals
+
+They are actually integers.
 
 ## Array
 
@@ -45,9 +96,6 @@ Sometimes you can receive a usable string from functions like `inet_ntoa` . The 
 
 ### strcpy()
 
-### Single quoted literals
-
-They are actually numbers.
 
 
 ## Struct
@@ -56,7 +104,7 @@ Struct is a bit like Object in JavaScript, except that you can't directly put fu
 
 Struct is a "value"-type. When functions receive a struct, it receives a copy of it. Also, structs can be created dynamically in a function and returned for callers.
 
-## "Weak typing"
+## Static "weak" typing
 
 C is often referred to as having "weak typing". That means, in C, variables of one type will sometimes converted implicitly, without your asking the computer to do so. That's also what JavaScript does.
 
