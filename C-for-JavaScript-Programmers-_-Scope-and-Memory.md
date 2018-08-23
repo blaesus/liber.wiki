@@ -16,7 +16,11 @@ Automatic variables should not be used after the scope has exited.
 
 If your function needs to return an "object" to its caller, it is idiomatic for the caller to pass a pointer to a buffer, and the callee function to directly write the result to the buffer, and returns a number representing the length of the result.
 
-Although not specified in the C standard, automatic variables are generally implemented as values on the call stack. Each stack frame has a maximum size (which differs from system to system; on my macOS it's 65MB), which means there is a maximum data the C program can automatically allocate for you. If you declare an automatic variable that is too large, you program will crash upon entering the function (but not before).
+## The call stack
+
+Although not specified in the C standard, automatic variables are generally implemented as values on the call stack. Each stack frame has a maximum size (which differs from system to system; on my 64-bit macOS it's 8MB), which means there is a maximum size for all automatically allocated variables in a function. If your functions declares automatic variables that occupies too much space, your program will crash upon entering the function (but not before).
+
+The famous Stack Overflow error occurs when you have too many stack frames in the call stack, for example, when recusing too many levels deep.
 
 ## Manual memory control
 
