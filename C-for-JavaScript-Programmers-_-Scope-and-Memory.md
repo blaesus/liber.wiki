@@ -16,6 +16,8 @@ Automatic variables should not be used after the scope has exited.
 
 If your function needs to return an "object" to its caller, it is idiomatic for the caller to pass a pointer to a buffer, and the callee function to directly write the result to the buffer, and returns a number representing the length of the result.
 
+Although not specified in the C standard, automatic variables are generally implemented as values on the call stack. Each stack frame has a maximum size (which differs from system to system; on my macOS it's 65MB), which means there is a maximum data the C program can automatically allocate for you. If you declare an automatic variable that is too large, you program will crash upon entering the function (but not before).
+
 ## Manual memory control
 
 ### malloc() and calloc()
