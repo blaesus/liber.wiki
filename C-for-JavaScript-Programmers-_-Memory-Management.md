@@ -1,8 +1,8 @@
-C has no garbage collection. There are two mechanisms to allocate memory for variables: automatic variables and manual ones.
+C provides no garbage collection. There are two mechanisms to allocate memory for variables: automatic variables and manual ones.
 
 By default, local variables (declared in functions) are automatic. You do not need to explicit allocate memories for them, and they are automatically removed after the scope has exited.
 
-Automatic variables should not be used after the scope has exited.
+Automatic variables should not be used after the scope has exited. This means that "function returning a new array", a common practice in JavaScript, is not straightforward
 
 If your function needs to return an "object" to its caller, several idioms exist:
 
