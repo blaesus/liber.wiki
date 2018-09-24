@@ -1,4 +1,22 @@
-Compared to JavaScript, C has complex rules regarding declarations and definitions, due to manual source management, parallel file-based compilation model, but also history-burdened terminology. It is possible to be operational without exact knowledge of these rules, as intuition for JavaScript usually suffices.
+Compared to JavaScript, C has complex rules regarding declarations and definitions of variables and , due to manual source management, parallel file-based compilation model, but also history-burdened terminology. It is possible to be operational without exact knowledge of these rules, as intuition for JavaScript usually suffices.
+
+# Common patterns
+
+```c
+// util.h
+
+// util.c
+
+// main.h
+extern int global; // Declaring a global variable
+
+
+// main.c
+int global; // Definition of the global variable
+
+
+```
+
 
 Each declaration of variable and function creates a name, and a name has three attributes:
 
