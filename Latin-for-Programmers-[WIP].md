@@ -1,45 +1,56 @@
-## 1. A non-technical overview of Latin
+## 1. Overview of Latin
 
-### An origin story
+### An (non-technical) background story
 
-There was a pre-historic people, called the Indo-Europeans. They possibly originated from Black sea or Anatolia, but we don't really know. This people migrated to many places in Europe and Asia, from Ireland in the West to Tarim Basin (in China) in the East. As long-range verbal communication was nearly impossible before electrical media such as recorders and telephone, branches of the Indo-European people began to speak their languages slightly differently as they migrated, and eventually different languages were formed (called Indo-European languages).
+Latin was the language used by people living in Latium (roughly present-day Lazio in Italy, containing where Rome would be) around three thousand years ago. The founders of the city of Rome used it, and the expansion of Rome brought this language to every place where Rome ruled.
 
-One branch of the Indo-European people lived in Latium (present-day Lazio, near Rome) about two thousand years ago. Latin started as the language used in Latium. The founders of Rome use Latin, and it spread as Rome expanded its control. Latin spoken in different places continued to drift, especially after the Roman Empire lost control of Gaul, the Iberian peninsula, and the Italian peninsula itself. Nation-states have been formed and modern standard languages are designed based on dialects: French, Italian, Spanish, Portuguese, etc. 
+There was probably a distinction between spoken Latin (known as Vulgar Latin) and written Latin. The spoken Latin has little written record, but is the ancestor of present-day French, Italian, Spanish, Portuguese, and other "Romance" languages.
 
-Although Rome ruled Britain for more than three hundred years, English is not a descendant from Latin. They are related though, as English is also a member of the Indo-European family, which also include German, Welsh, Greek, Russian, Hindi, Persian, and many others.
+Even after the Roman Empire lost control of Gaul, the Iberian peninsula, and the Italian peninsula itself, (written) Latin remained a common language among the educated across Europe, including where Romans never ruled, such as the German land.
 
-### Latin is inflectional
+Hence, Latin accumulated an immense and diverse literature: in this one language, Julius Caesar described his conquest of Gaul, Thomas More imagined an ideal republic, Ramon Llull devised a general procedure that takes any logical question and generates the correct answer (as a tool to defeat Islamic arguments, of course), Francis Bacon uttered his famous "Knowledge is power" (`scientia potestas est`), and Isaac Newton formulated his system of forces.
 
-In programming languages, relationship between symbols is defined with syntax (order of symbols and independent special markers like brackets etc.). For example, we know that `f(a, b)` means calling function `f` with first parameter `a` and second parameter `b`, because that is how they are ordered (`f` then `a` then `b`). If we had written `a(f, b)`, the relationship would be totally different.
+By 1800s, Latin has largely been replaced by standardized national languages of nation states. As for status, at the moment Latin is somewhat similar to Lisp, after the AI winters and before Clojure: it is revered; sometimes schools force students to learn it; and people sometimes use it for toy projects; most new work, however, is done with "modern" languages.
 
-In Latin, relationships between symbols are mostly defined by changing forms of the symbols. The form-changing is called inflection, and thus Latin is an inflectional language. It is as if every symbol carries meta information about their role:
+Latin do have active serious users today: conferences are held where Latin is the language ([2013](https://www.youtube.com/watch?v=U5G9gQdtSyY)); the first two Harry Potter books have Latin translations ([Harrius Potter et Philosophi Lapis](https://www.amazon.com/Harrius-Potter-Philosophi-Lapis-Philosophers/dp/1582348251) and [Harrius Potter et Camera Secretorum](https://www.amazon.com/Harrius-Potter-Secretorum-Chamber-Secrets/dp/159990067X)); there is even a movie entirely in Latin ([Imperator](https://www.youtube.com/watch?v=RRTh3qqZLkQ)).
+
+### How Latin words are combined
+
+In programming languages, the relationship between tokens is defined with syntax (order of tokens and independent special markers like brackets etc.). For example, we know that `a(b, c)` means applying function `a` with first parameter `b` and second parameter `c`, because that is how they are ordered (`a` then `b` then `c`). If I had written `b(a, c)`, the relationship would have been totally different.
+
+In Latin, the relationship between words (tokens) are mostly defined by changing forms of the words. It is as if every word carries meta information about their role:
 
 ```
-f = Function()
-a = Parameter(order = 0)
-b = Parameter(order = 1)
+// Demostrating Latin-like morphology in a Python-ish programming language
 
-expressionA = [f, a, b]
-expressionB = [a, f, b]
+a = Function(lambda x, y: x - y)
+b = Parameter(value = 10, order = 0)
+c = Parameter(value = 3, order = 1)
 
-eval(expressionA) == eval(expressionB) // for a Latin-inspired interpreter
+expressionA = (a, b, c)
+expressionB = (b, a, c)
+
+eval(expressionA) == 7
+eval(expressionB) == 7 
 ```
 
-This mechanism is not perfect, though; ambiguity could arise and sometimes you need order of symbols to deduce the relationship.
+The form-changing is called inflection, and thus Latin is an inflected language.
 
-The study of how symbols change form is called morphology. The term "grammar" traditionally cover "syntax" and "morphology".
+This relationship-marking mechanism is not perfect, though; ambiguity could arise and sometimes you need order of tokens to deduce the relationship.
 
-English used to be a highly inflectional language like Latin, but modern English has lost most of its inflections and is sometimes called an analytic language.
+The study of how tokens change form is called morphology. The term "grammar" traditionally cover both "syntax" and "morphology".
+
+English used to be a highly inflected language like Latin, but modern English has lost most of its inflections and is closer to highly analytic languages like Chinese rather than Latin.
 
 ### What is to learn in a language 
 
 To learn a programming language, you learn about:
-I. its grammar (which is syntax, such as keywords, reserved symbols, etc.), 
+I. its grammar (which is really just syntax, such as keywords, reserved symbols, etc.),
 II. the standard library (IO, Maths, etc.),
-III. idioms and perhaps trending framework.
+III. idioms and perhaps trending frameworks.
 
 To learn Latin, you learn about:
-I. its grammar (which is syntax, like conjunctions and prepositions, etc. plus morphology),
+I. its grammar (which is syntax, like conjunctions and prepositions, plus morphology),
 II. the vocabulary,
 III. idioms and perhaps classic works.
 
